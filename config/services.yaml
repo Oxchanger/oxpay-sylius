@@ -1,0 +1,30 @@
+services:
+    _defaults:
+        autowire: false
+        autoconfigure: false
+        public: false
+
+    oxlabs_oxpay.form.type.gateway_configuration:
+        class: OxLabs\OxPaySyliusPlugin\Form\Type\OxPayGatewayConfigurationType
+        tags:
+            - { name: sylius.gateway_configuration_type, type: oxpay, label: 'OxPay Crypto Payment Gateway (OxWallet)' }
+            - { name: form.type }
+
+    oxlabs_oxpay.action.capture:
+        class: OxLabs\OxPaySyliusPlugin\Action\CaptureAction
+        public: true
+        arguments:
+            - '@router'
+        tags:
+            - { name: payum.action, factory: oxpay, alias: payum.oxpay.action.capture }
+
+    OxLabs\OxPaySyliusPlugin\Controller\WebhookController:
+        public: true
+        arguments:
+            - '@sylius.repository.payment'
+            - '@sylius.repository.payment_method'
+            - '@doctrine.orm.entity_manager'
+            - '@sylius_abstraction.state_machine'
+            - '@logger'
+        tags:
+            - { name: controller.service_arguments }

@@ -1,0 +1,4 @@
+oxlabs_oxpay_webhook:
+    path: /oxpay/webhook
+    methods: [POST]
+    controller: OxLabs\OxPaySyliusPlugin\Controller\WebhookController

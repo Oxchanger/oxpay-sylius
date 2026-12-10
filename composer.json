@@ -1,0 +1,29 @@
+{
+    "name": "oxlabs/oxpay-sylius",
+    "description": "OxPay Crypto Payment Gateway Plugin for Sylius 1.13 / 2.0 (USDT, USDC, TON, SOL, BTC - Non-Custodial or Custodial)",
+    "type": "sylius-plugin",
+    "version": "1.0.0",
+    "license": "MIT",
+    "homepage": "https://oxwallet.app/oxpay",
+    "authors": [
+        {
+            "name": "OxWallet / OxLabs",
+            "homepage": "https://oxwallet.app"
+        }
+    ],
+    "require": {
+        "php": "^8.1 || ^8.2 || ^8.3",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "sylius/sylius": "^1.13 || ^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "OxLabs\\OxPaySyliusPlugin\\": "src/"
+        }
+    },
+    "support": {
+        "source": "https://github.com/Oxchanger/oxpay-sylius",
+        "issues": "https://github.com/Oxchanger/oxpay-sylius/issues"
+    }
+}
